@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<html>
+<head>
+    <title>Changeable Text Styles</title>
+     <style>
+        /* Blue box styling */
+        #blueBox {
+            width: 200px;
+            height: 150px;
+            background-color: blue;
+            display: none; /* hidden by default */
+            margin-top: 20px;
+               }
+    </style>
+ </head>
+<body>
+
+<!-- Header -->
+    <h1>Welcome to JavaScript</h1>
+
+    <h2 id="styleText">This is my changeable text</h2>
+
+    <!-- Change Color -->
+    <button onclick="document.getElementById('styleText').style.color='red'">
+        Make Red
+    </button>
+    <button onclick="document.getElementById('styleText').style.color='blue'">
+        Make Blue
+    </button>
+
+    <!-- Change Font Size -->
+    <button onclick="document.getElementById('styleText').style.fontSize='30px'">
+        Bigger Text
+    </button>
+    <button onclick="document.getElementById('styleText').style.fontSize='16px'">
+        Normal Text
+    </button>
+
+    <!-- Change Font Style -->
+    <button onclick="document.getElementById('styleText').style.fontStyle='italic'">
+        Italic
+    </button>
+    <button onclick="document.getElementById('styleText').style.fontStyle='normal'">
+        Normal
+    </button>
+
+    <!-- Change Background -->
+    <button onclick="document.getElementById('styleText').style.backgroundColor='yellow'">
+        Highlight
+    </button>
+    <button onclick="document.getElementById('styleText').style.backgroundColor='transparent'">
+        Remove Highlight
+    </button>
+      <h3>Blue Box Controls:</h3>
+    <button onclick="showBox()">Show Box</button>
+    <button onclick="hideBox()">Hide Box</button>
+    <button onclick="toggleBox()">Toggle Box</button>
+
+    <!-- Blue Box -->
+    <div id="blueBox"></div>
+
+    <script>
+        // Show the blue box
+        function showBox() {
+            document.getElementById('blueBox').style.display = 'block';
+        }
+
+        // Hide the blue box
+        function hideBox() {
+            document.getElementById('blueBox').style.display = 'none';
+        }
+
+        // Toggle blue box visibility
+        function toggleBox() {
+            let box = document.getElementById('blueBox');
+            if (box.style.display === 'none') {
+                box.style.display = 'block';
+            } else {
+                box.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

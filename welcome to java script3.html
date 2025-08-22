@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Demo</title>
+    <style>
+        #blueBox {
+            width: 150px;
+            height: 150px;
+            background-color: blue;
+            margin-top: 10px;
+        }
+        #greeting {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <h1>Welcome to Java Script</h1>
+
+    <!-- Change Text -->
+    <p id="originalText">Original text</p>
+    <button onclick="document.getElementById('originalText').innerHTML='Text Changed!'">
+        Change Text
+    </button>
+
+    <!-- Change Color -->
+    <p id="colorText">This text will turn red.</p>
+    <button onclick="document.getElementById('colorText').style.color='red'">
+        Make Red
+    </button>
+
+    <!-- Blue Box -->
+    <div id="blueBox"></div>
+    <button onclick="document.getElementById('blueBox').style.display='none'">Hide</button>
+    <button onclick="document.getElementById('blueBox').style.display='block'">Show</button>
+
+    <!-- Greeting Input -->
+    <br><br>
+    <input type="text" id="nameInput" placeholder="Enter your name">
+    <button onclick="greetUser()">Greet Me</button>
+    <p id="greeting"></p>
+
+    <!-- Image Changer -->
+    <br>
+    <img id="demoImage" src="https://via.placeholder.com/150" alt="Image" width="150">
+    <br>
+    <button onclick="document.getElementById('demoImage').src='https://via.placeholder.com/150/0000FF/FFFFFF'">
+        Change Image
+    </button>
+
+    <!-- Change Everything -->
+    <br><br>
+    <p id="changeAll">Watch me change!</p>
+    <button onclick="changeEverything()">Change Everything</button>
+
+    <!-- Email Checker -->
+    <br><br>
+    <input type="text" id="emailInput" placeholder="Enter email">
+    <button onclick="checkEmail()">Check Email</button>
+    <p id="emailResult"></p>
+
+    <script>
+        // Greet function
+        function greetUser() {
+            let name = document.getElementById("nameInput").value;
+            if (name.trim() !== "") {
+                document.getElementById("greeting").innerHTML = "Good Morning, " + name + "!";
+            } else {
+                document.getElementById("greeting").innerHTML = "Good Morning!";
+            }
+        }
+
+        // Change Everything
+        function changeEverything() {
+            let text = document.getElementById("changeAll");
+            text.innerHTML = "I just changed!";
+            text.style.color = "green";
+            text.style.fontSize = "24px";
+            text.style.fontWeight = "bold";
+        }
+
+        // Email checker
+        function checkEmail() {
+            let email = document.getElementById("emailInput").value;
+            let result = document.getElementById("emailResult");
+            if (email.includes("@") && email.includes(".")) {
+                result.innerHTML = "Valid Email ✔️";
+                result.style.color = "green";
+            } else {
+                result.innerHTML = "Invalid Email ❌";
+                result.style.color = "red";
+            }
+        }
+    </script>
+</body>
+</html>
